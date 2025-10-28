@@ -7,11 +7,16 @@
 - Lint code: `flake8` or `black --check .`
 - Format code: `black .`
 
+## Configuration Setup
+- Copy `.env.example` to `.env` and fill in your credentials
+- Required API keys: `ANTHROPIC_API_KEY`, `OPENROUTER_API_KEY`, or `OPENAI_API_KEY`
+- Database: StarRocks connection parameters in `.env`
+
 ## Architecture and Codebase Structure
 - Main package: `alignment_tracker/` (core logic for tracking AI model alignment)
 - Tests: `tests/` directory with pytest tests
-- Data storage: Local SQLite database for alignment metrics
-- APIs: Internal DSPy integration for model evaluation
+- Data storage: StarRocks database for meeting data, local CSV for filtered results
+- APIs: DSPy integration with Anthropic/OpenRouter/OpenAI for LLM analysis
 
 ## Code Style Guidelines
 - Follow PEP8 with 88 char line length
